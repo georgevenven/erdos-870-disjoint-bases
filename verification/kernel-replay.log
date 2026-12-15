@@ -1,0 +1,149 @@
+Read 1285 project declarations from 35 files
+Theorem entries 1048, unsafe entries 0
+Matched 1285 declaration types and values against the kernel environment
+Axioms used across all project declarations #[propext, Quot.sound, Classical.choice]
+StatementAudit.disjoint_counterexample uses only library constants in its type (53 distinct names)
+SourceCheck.no_threshold uses only library constants in its type (43 distinct names)
+The only project constant in the manuscript statement is DisjointBasis.Effective.member
+The only project constant in DisjointBasis.Strict.quantitative is DisjointBasis.Strict.member
+The only project constant in DisjointBasis.Strict.every_rule is DisjointBasis.Strict.member
+The only project constant in DisjointBasis.Strict.no_minimal_strict is DisjointBasis.Strict.member
+Only project names in the type of OrderCheck.true_order: #[DisjointBasis.Effective.member, DisjointBasis.Strict.member]
+Only project names in the type of DeletionTest.sparse_deletion: #[DisjointBasis.Strict.member]
+Only project names in the type of DeletionTest.arbitrary_subsets: #[DisjointBasis.Strict.member, DeletionTest.marked]
+Replayed DisjointBasis.counterexample
+Replayed DisjointBasis.many_disjoint_no_minimal
+Replayed DisjointBasis.no_logarithmic_threshold
+Replayed DisjointBasis.Source.erdos_nathanson
+Replayed DisjointBasis.Source.attained
+Replayed DisjointBasis.Source.maximal_quantitative
+Replayed StatementAudit.disjoint_counterexample
+Replayed SourceCheck.no_threshold
+Replayed SourceCheck.finite_fillers
+Replayed SourceCheck.finite_fillers_any_length
+Replayed DisjointBasis.IntegerChoice.integer_counterexample
+Replayed DisjointBasis.Effective.effective_counterexample
+Replayed DisjointBasis.Effective.finite_changes
+Replayed DisjointBasis.Effective.manuscript
+Replayed DisjointBasis.Strict.controls
+Replayed DisjointBasis.Strict.strong_step
+Replayed DisjointBasis.Strict.test_iff
+Replayed DisjointBasis.Strict.select_spec
+Replayed DisjointBasis.Strict.membership
+Replayed DisjointBasis.Strict.effective_counterexample
+Replayed DisjointBasis.Strict.finite_changes
+Replayed DisjointBasis.Strict.quantitative
+Replayed DisjointBasis.Strict.every_rule
+Replayed DisjointBasis.Strict.no_minimal_strict
+Replayed StrictReview.strict_counts
+Replayed StrictReview.ent95_strict
+Replayed StrictReview.ent95_ordinary
+Replayed StrictReview.one_set_all_rules
+Replayed StrictReview.at_most_twice
+Replayed StrictReview.growth_new
+Replayed StrictReview.growth_frozen
+Replayed StrictReview.old_force_accepts
+Replayed StrictReview.new_force_rejects
+Replayed StrictReview.new_force_accepts
+Replayed StrictReview.member_small
+Replayed StrictReview.stagger_example
+Replayed StrictReview.positive_strict_rule
+Replayed StrictReview.toy_test
+Replayed StrictReview.toy_select
+Replayed StrictReview.manuscript_frozen
+Replayed StrictReview.manuscript_new
+Replayed DeletionTest.retain
+Replayed DeletionTest.hit_bound
+Replayed DeletionTest.largest
+Replayed DeletionTest.packing_after_deletions
+Replayed DeletionTest.sparse_deletion
+Replayed DeletionTest.marked_infinite
+Replayed DeletionTest.dyadic_cost
+Replayed DeletionTest.arbitrary_subsets
+Replayed OrderCheck.odd_protection
+Replayed OrderCheck.stage_gap
+Replayed OrderCheck.big_gaps
+Replayed OrderCheck.true_order
+Independent Lean kernel replay passed
+renamed private constant _private.Mathlib.Algebra.Group.Defs.0.inv_eq_of_mul to _auditRenamed.«_private.Mathlib.Algebra.Group.Defs.0.inv_eq_of_mul»
+renamed private constant _private.Mathlib.Algebra.GroupWithZero.Basic.0.inv_eq_of_mul to _auditRenamed.«_private.Mathlib.Algebra.GroupWithZero.Basic.0.inv_eq_of_mul»
+renamed private constant _private.Init.Data.Nat.Gcd.0.PSigma.casesOn._arg_pusher to _auditRenamed.«_private.Init.Data.Nat.Gcd.0.PSigma.casesOn._arg_pusher»
+renamed private constant _private.Init.Grind.Ring.CommSolver.0.PSigma.casesOn._arg_pusher to _auditRenamed.«_private.Init.Grind.Ring.CommSolver.0.PSigma.casesOn._arg_pusher»
+renamed private constant _private.Init.Data.List.Sort.Basic.0.List.merge.eq_1 to _auditRenamed.«_private.Init.Data.List.Sort.Basic.0.List.merge.eq_1»
+renamed private constant _private.Init.Data.List.Sort.Basic.0.List.merge.eq_2 to _auditRenamed.«_private.Init.Data.List.Sort.Basic.0.List.merge.eq_2»
+renamed private constant _private.Init.Data.List.Sort.Basic.0.List.merge.eq_def to _auditRenamed.«_private.Init.Data.List.Sort.Basic.0.List.merge.eq_def»
+renamed private constant _private.Init.Data.List.Sort.Basic.0.List.mergeSort.eq_def to _auditRenamed.«_private.Init.Data.List.Sort.Basic.0.List.mergeSort.eq_def»
+renamed private constant _private.Init.Data.List.Sort.Basic.0.PSigma.casesOn._arg_pusher to _auditRenamed.«_private.Init.Data.List.Sort.Basic.0.PSigma.casesOn._arg_pusher»
+renamed private constant _private.Init.Data.List.Sort.Lemmas.0.List.merge.eq_1 to _auditRenamed.«_private.Init.Data.List.Sort.Lemmas.0.List.merge.eq_1»
+renamed private constant _private.Init.Data.List.Sort.Lemmas.0.List.merge.eq_2 to _auditRenamed.«_private.Init.Data.List.Sort.Lemmas.0.List.merge.eq_2»
+renamed private constant _private.Init.Data.List.Sort.Lemmas.0.List.merge.eq_def to _auditRenamed.«_private.Init.Data.List.Sort.Lemmas.0.List.merge.eq_def»
+renamed private constant _private.Init.Data.List.Sort.Lemmas.0.List.mergeSort.eq_def to _auditRenamed.«_private.Init.Data.List.Sort.Lemmas.0.List.mergeSort.eq_def»
+renamed private constant _private.Init.Data.List.Basic.0.List.filter.match_1.splitter to _auditRenamed.«_private.Init.Data.List.Basic.0.List.filter.match_1.splitter»
+renamed private constant _private.Init.Data.List.Find.0.List.filter.match_1.splitter to _auditRenamed.«_private.Init.Data.List.Find.0.List.filter.match_1.splitter»
+renamed private constant _private.Init.Data.List.Lemmas.0.List.filter.match_1.splitter to _auditRenamed.«_private.Init.Data.List.Lemmas.0.List.filter.match_1.splitter»
+renamed private constant _private.Init.Data.List.Sort.Basic.0.List.merge.match_1.eq_1 to _auditRenamed.«_private.Init.Data.List.Sort.Basic.0.List.merge.match_1.eq_1»
+renamed private constant _private.Init.Data.List.Sort.Basic.0.List.merge.match_1.eq_2 to _auditRenamed.«_private.Init.Data.List.Sort.Basic.0.List.merge.match_1.eq_2»
+renamed private constant _private.Init.Data.List.Sort.Lemmas.0.List.merge.match_1.eq_1 to _auditRenamed.«_private.Init.Data.List.Sort.Lemmas.0.List.merge.match_1.eq_1»
+renamed private constant _private.Init.Data.List.Sort.Lemmas.0.List.merge.match_1.eq_2 to _auditRenamed.«_private.Init.Data.List.Sort.Lemmas.0.List.merge.match_1.eq_2»
+renamed private constant _private.Init.Data.List.Count.0.List.findIdx.go.match_1.splitter to _auditRenamed.«_private.Init.Data.List.Count.0.List.findIdx.go.match_1.splitter»
+renamed private constant _private.Init.Data.List.Find.0.List.findIdx.go.match_1.splitter to _auditRenamed.«_private.Init.Data.List.Find.0.List.findIdx.go.match_1.splitter»
+axiom in closure: Quot.sound
+axiom in closure: Classical.choice
+axiom in closure: propext
+closure 18471 constants: 12803 theorems, 4344 definitions, 548 inductives, 3 axioms, 4 quotient constants, 0 unsafe/partial, 22 renamed
+empty environment: 0 constants
+phase 1 (Eq block): [Eq.refl, Eq]
+replayed from empty environment: DisjointBasis.counterexample
+replayed from empty environment: DisjointBasis.many_disjoint_no_minimal
+replayed from empty environment: DisjointBasis.no_logarithmic_threshold
+replayed from empty environment: DisjointBasis.Source.erdos_nathanson
+replayed from empty environment: DisjointBasis.Source.attained
+replayed from empty environment: DisjointBasis.Source.maximal_quantitative
+replayed from empty environment: StatementAudit.disjoint_counterexample
+replayed from empty environment: SourceCheck.no_threshold
+replayed from empty environment: SourceCheck.finite_fillers
+replayed from empty environment: SourceCheck.finite_fillers_any_length
+replayed from empty environment: DisjointBasis.IntegerChoice.integer_counterexample
+replayed from empty environment: DisjointBasis.Effective.effective_counterexample
+replayed from empty environment: DisjointBasis.Effective.finite_changes
+replayed from empty environment: DisjointBasis.Effective.manuscript
+replayed from empty environment: DisjointBasis.Strict.controls
+replayed from empty environment: DisjointBasis.Strict.strong_step
+replayed from empty environment: DisjointBasis.Strict.test_iff
+replayed from empty environment: DisjointBasis.Strict.select_spec
+replayed from empty environment: DisjointBasis.Strict.membership
+replayed from empty environment: DisjointBasis.Strict.effective_counterexample
+replayed from empty environment: DisjointBasis.Strict.finite_changes
+replayed from empty environment: DisjointBasis.Strict.quantitative
+replayed from empty environment: DisjointBasis.Strict.every_rule
+replayed from empty environment: DisjointBasis.Strict.no_minimal_strict
+replayed from empty environment: StrictReview.strict_counts
+replayed from empty environment: StrictReview.ent95_strict
+replayed from empty environment: StrictReview.ent95_ordinary
+replayed from empty environment: StrictReview.one_set_all_rules
+replayed from empty environment: StrictReview.at_most_twice
+replayed from empty environment: StrictReview.growth_new
+replayed from empty environment: StrictReview.growth_frozen
+replayed from empty environment: StrictReview.old_force_accepts
+replayed from empty environment: StrictReview.new_force_rejects
+replayed from empty environment: StrictReview.new_force_accepts
+replayed from empty environment: StrictReview.member_small
+replayed from empty environment: StrictReview.stagger_example
+replayed from empty environment: StrictReview.positive_strict_rule
+replayed from empty environment: StrictReview.toy_test
+replayed from empty environment: StrictReview.toy_select
+replayed from empty environment: StrictReview.manuscript_frozen
+replayed from empty environment: StrictReview.manuscript_new
+replayed from empty environment: DeletionTest.retain
+replayed from empty environment: DeletionTest.hit_bound
+replayed from empty environment: DeletionTest.largest
+replayed from empty environment: DeletionTest.packing_after_deletions
+replayed from empty environment: DeletionTest.sparse_deletion
+replayed from empty environment: DeletionTest.marked_infinite
+replayed from empty environment: DeletionTest.dyadic_cost
+replayed from empty environment: DeletionTest.arbitrary_subsets
+replayed from empty environment: OrderCheck.odd_protection
+replayed from empty environment: OrderCheck.stage_gap
+replayed from empty environment: OrderCheck.big_gaps
+replayed from empty environment: OrderCheck.true_order
+Empty-environment replay passed. Matched 18471 constants

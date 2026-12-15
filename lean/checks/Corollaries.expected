@@ -1,0 +1,2 @@
+'IntegrationProbe.corollaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegrationProbe.maximal_reading' depends on axioms: [propext, Classical.choice, Quot.sound]

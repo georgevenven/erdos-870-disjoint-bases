@@ -1,0 +1,784 @@
+\pdfoutput=1
+\documentclass[10pt,a4paper,reqno]{amsart}
+% Omit build-specific dates and IDs so that pdfTeX output is reproducible.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,hmargin=0.8in,vmargin=0.6in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{174B67}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Disjoint representations in additive bases without minimal subbases},
+  pdfauthor={George Vengrovski},
+  pdfkeywords={asymptotic basis, minimal basis, disjoint representations,
+    Erdos-Nathanson Problem 3, Erdos Problem 870, Lean 4}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\win}[2]{[#1-#2,#1+#2]}
+\newcommand{\Fam}{\mathcal F}
+\newcommand{\Rule}{\mathcal P}
+\newcommand{\Dplus}{\Delta_{+}}
+\newcommand{\Dminus}{\Delta_{-}}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlist{topsep=2pt,itemsep=1pt,parsep=0pt}
+\linespread{0.98}
+\raggedbottom
+\allowdisplaybreaks[1]
+\emergencystretch=1.5em
+
+\title[Disjoint representations without minimal subbases]{Disjoint representations in additive bases\\ without minimal subbases}
+\author{George Vengrovski}
+\date{15 December 2026}
+\subjclass[2020]{Primary 11B13; Secondary 11B34, 05D05, 68V15}
+\keywords{Asymptotic basis, minimal basis, disjoint representations, Lean~4}
+
+\begin{document}
+\begin{abstract}
+For every $h\ge3$ we construct a computable set $A$ of positive integers in
+which every large $n$ has at least $c_h(\log n/\log\log n)^{h-1}$ pairwise
+disjoint representations as a sum of $h$ distinct elements, yet every
+asymptotic basis contained in a finite enlargement of $A$ survives the removal
+of any finite set, so none is minimal. This holds with exactly or at most $h$
+summands, for strict bases and for every rule accepting all sums of $h$
+distinct elements, and $h$ is the least order of all these bases. It answers
+negatively, for every $h\ge3$, Problem~3 of Erd\H{o}s and Nathanson (1988) and
+its total-count versions, including Erd\H{o}s Problem~\#870. The proof is
+elementary and formally verified in Lean~4.
+\end{abstract}
+\maketitle
+\begingroup
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+
+\section{Introduction}
+
+Write $\N=\{1,2,\ldots\}$ and $\N_0=\N\cup\{0\}$, and use natural logarithms.
+A \emph{representation} of $n$ in $A\subseteq\N_0$ is a finite multiset of
+elements of $A$, repetitions allowed, with sum $n$. Its \emph{length} counts
+terms with multiplicity, and its \emph{support} is its set of distinct terms.
+As in \cite[p.~5]{ErNa88}, $A$ is an \emph{asymptotic basis of order $h$} if
+all large integers have representations in $A$ of length $h$, and it is
+\emph{minimal} if no proper subset of $A$ is one; the \emph{at-most-$h$}
+convention allows the lengths $1,\ldots,h$. Let $f_h(A,n)$ be the maximum
+number of length-$h$ representations of $n$ with pairwise disjoint supports,
+and $r_h(A,n)\ge f_h(A,n)$ the number of all of them.
+
+Minimal bases go back to St\"ohr \cite{St55}. H\"artter \cite{Ha56} proved
+that they exist, and Nathanson \cite{Na74} gave the first explicit examples
+\cite[p.~155]{ErNa80} and showed that a basis need not contain a minimal one
+\cite[\S3]{Na23}; see also \cite{ErNa78,ErNa79b,Bl}. By
+\cite[Thm.~2, p.~100]{ErNa79}, a basis of order $2$ with $r_2(A,n)>c\log n$
+for all large $n$, where $c>1/\log(4/3)$, contains a minimal one; here
+$f_2=r_2$, as distinct pairs with equal sums are disjoint. For larger $h$, Erd\H{o}s and Nathanson asked
+\cite[\S3, Problem~3, p.~8]{ErNa88}:
+\begin{quote}
+``It is not known whether an asymptotic basis $A$ of order $h>2$ for which
+$f(n)\ge c\log n$ for some constant $c$ sufficiently large must necessarily
+contain a minimal asymptotic basis of order $h$.''
+\end{quote}
+Here $f(n)$ is the maximum number of pairwise disjoint representations
+\cite[p.~1]{ErNa88}, and the text continues with the ``old problem'' whether
+$\lim f(n)=\infty$ suffices, ``open even in the case $h=2$''. The total-count
+question for $h\ge3$ was restated as open in \cite[p.~93]{ErNa87},
+\cite[pp.~409--410]{Na89b}, \cite[p.~198]{Na90}, \cite[\S4]{ErNaTe95} and
+\cite[Problem~8]{Na23}; with sums of at most $h$ terms it is Erd\H{o}s
+Problem~\#870 \cite{Bl}. See \cite[\S6]{Er89} and \cite[p.~44]{Er92} for order
+two.
+
+\begin{theorem}\label{thm:main}
+For each integer $h\ge3$ put $k=h-1$ and $c_h=(14400(1+k(5+k)))^{-k}$.
+There is a computable set $A\subseteq\N$ with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item For every sufficiently large $n$ there are at least
+$c_h(\log n/\log\log n)^{h-1}$ representations of $n$ by $h$ distinct elements
+of $A$, with pairwise disjoint supports.
+\item Let $\Rule$ be a set of finite multisets containing every set of $h$
+distinct elements of $\N_0$. If $D\subseteq\N_0$, $D\setminus A$ is finite and
+every large integer has a representation in $D$ of length at most $h$ that
+belongs to $\Rule$, then for every finite $F\subseteq\N_0$ every large
+integer has a representation in $D\setminus F$ of length $h$ in $\Rule$.
+\item For every $L$ there is $y\ge L$ such that every representation of $y$
+of length less than $h$ has a term $x\notin A$ with $x\ge L$.
+\end{enumerate}
+\end{theorem}
+
+By (ii), deleting one element from an asymptotic basis $D$ with $D\setminus A$
+finite leaves a basis of order $h$. So for every such $\Rule$ and $1\le j\le h$,
+no such $D$ is minimal for representations in $\Rule$ of lengths between $j$
+and $h$; this covers ordinary bases ($\Rule$ all multisets) and strict bases
+($\Rule$ the multisets without repetition \cite[pp.~243--244]{ErNaTe95}). By
+(iii), such $D$ is not a basis of any smaller order, even with all shorter
+lengths allowed, so the order need not be assumed least. As $k\ge2$, (i) gives
+$f_h(A,n)/\log n\to\infty$.
+
+\head{Consequences}
+Since $f_h\le r_h$, and $r_h$ is at most the number of representations of
+length at most $h$, Theorem~\ref{thm:main} answers \cite[Problem~3]{ErNa88}
+negatively for every $h\ge3$, with one set for all constants, whether $f$ is
+the maximum (as in its abstract), the size of an inclusion-maximal disjoint
+family (as in its Theorems~4 and~5; such a family has at least $f_h(A,n)/h$
+members, since the union of its supports meets every member of a maximum
+family) or the total count (as in its Problem~2). It also answers the ``old
+problem'' for $h\ge3$ (for $h=2$ see \cite{LaLa26}) and the total-count
+questions \cite{ErNa87,Na89b,Na90,Na23,Bl}, \cite[Problem~7]{Na89a}
+negatively; any function $u_h$ answering \cite[p.~93]{ErNa87} has
+$u_h(n)\ge c_h(\log n/\log\log n)^{h-1}$ infinitely often. The suggestion
+\cite[\S4]{ErNaTe95} that $r'_A(n)>c\log n$ for every $c>0$ might suffice in
+orders $k\ge3$, where $r'$ counts sums of distinct terms, fails for ordinary
+and for strict bases, and $A$ violates condition (ii) or (iii) of
+\cite[Thm.~1]{ErNaTe95}. Nathanson \cite[Thm.~6]{Na90} showed that $c\log n$
+distinguished pairwise disjoint representations by $h$ distinct elements, with
+$c>1/\log(h^2/(h^2-h+1))$, yield a basis that is minimal \emph{with respect to
+the distinguished representations}. The families in (i) satisfy this
+hypothesis, so for $h\ge3$ this relative minimality cannot be upgraded to
+ordinary minimality.
+
+\head{Prior work}
+The order-two examples of \cite{ErNa78,ErNa79b} also survive every finite
+deletion. Erd\H{o}s and Nathanson \cite{ErNa89} assign to each $t$-element
+subset of an order-two basis a later integer whose representations all meet
+that subset; Larsen and Larsen \cite{LaLa26} developed this device to show
+that $1/\log(4/3)$ cannot be replaced by every positive constant, and
+D.~Larsen \cite{La26} separated three related properties of order-two bases.
+We combine the device with a tree of forced choices (Lemma~\ref{lem:box}) and
+interval arithmetic. For $h\ge3$, \cite[Thm.~1]{ErNa88b} is a positive
+criterion for disjoint representations of a special form, which Chen and Yang
+\cite{ChYa26} used to construct minimal bases of order $h$ of every density in
+$(0,1/h)$. Graham \cite{Gr96} showed that the growth condition in the
+set-system theorem behind \cite[Thm.~4]{ErNa88} is best possible up to a
+constant factor; the bound behind \cite{Na90} was conjectured in \cite{Na88}
+and proved in \cite{Ji88}.
+
+Turturean \cite{Tu26} answered \#870 as posted, with the total count of sums
+of at most $k$ terms, negatively for every $k\ge3$ (June 2026, with a Lean~4
+formalization). For a given constant the set constructed there is $E=\{Mb:b\in B\}\cup F$ with
+$M\ge2$ and $F$ finite \cite[Props.~3.2 and~4.1]{Tu26}. If $M\nmid n$, every
+representation of $n$ in $E$ meets $F$, so $f_k(E,n)\le\abs F$. A Lean proof
+for $k=3$, merged into the open-math-agents repository on 9 December 2026
+\cite{OMA26}, has a lemma \code{crit} giving an unbounded sequence of
+integers, each with a term common to all its representations; there
+$f_3\le1$. So neither set satisfies the hypothesis of \cite[Problem~3]{ErNa88},
+which \cite{EPai} lists as unanswered and the formal statement \cite{FC} of
+\#870 separates from the total count. To our knowledge (literature and
+archives searched to 15 December 2026), this is the first resolution of
+\cite[\S3, Problem~3]{ErNa88} for $h\ge3$.
+
+\section{Forcing a sum inside intervals}\label{sec:boxes}
+
+Fix $h\ge3$, and put $k=h-1$. All intervals below are integer intervals.
+We say that $B$ contains a \emph{box for $n$ of radius $w$} if there are
+$x_0,\ldots,x_k$ of sum $n$ with $\win{x_i}{w}\subseteq B$ for every $i$.
+The intervals may coincide.
+
+\begin{lemma}\label{lem:box}
+Let $t\ge1$ be an integer, $T=t^k$, $V=4(h(T+1)+1)$ and $w=hV$. If
+$B\subseteq\N$ contains a box for $n$ of radius $w$, then the following hold.
+\begin{enumerate}
+\item $n$ has $T$ representations in $B$ by $h$ distinct elements, with
+pairwise disjoint supports.
+\item There is a family $\Fam$ of at most $(4T+1)^{kt}$ subsets of $B$,
+each of size at least $T/2^k$, such that every set $D$ meeting every member
+of $\Fam$ contains $h$ distinct elements of $B$ with sum $n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For the first part let $E$ be the union of the supports of fewer than $T$
+representations already chosen. Use $x_i+v_i$ with $0\le v_i<V$ for
+$1\le i\le k$, and $x_0-\sum_i v_i$. Choose $v_1,\ldots,v_{k-1}$ successively
+so that each new term avoids $E$ and the terms already chosen in this
+representation. For $v_k$, at most $2(\abs E+k)+1<V$ choices are excluded by
+these requirements on the last two terms and by their possible equality.
+All terms stay in their intervals since $kV\le w$. This gives the required
+packing by induction.
+
+For the second part order the centers so that $x_0\le x_1\le\cdots\le x_k$.
+Put $e=4T$, $y_i=x_i+ie$ for $1\le i\le k$ and $y_0=x_0-e\binom h2$, so that
+$y_0+\cdots+y_k=n$. The intervals $I_i=[y_i,y_i+e)$ for $1\le i\le k$
+and $I_0=[y_0-ke,y_0]$ are pairwise disjoint, even if the centers coincide,
+since $y_0<x_0\le x_1$ and $x_i\le x_{i+1}$. Each $I_i$ lies in
+$\win{x_i}{w}\subseteq B$, since $he\le w$ and $e(\binom h2+k)\le eh^2\le w$.
+
+Now construct a finite tree. Start with $R=\{0\}$. After $i$ completed rounds,
+$R$ consists of sums of chosen offsets, one from each round. At each node we
+maintain $(t/2)^i\le\abs R\le t^i$ and $R\subseteq[0,ie]$.
+At the start of round $i+1$, where $i<k$, put $U_0=\varnothing$. After $j<t$
+choices in this round we have a union $U_j$ of $j$ translates of $R$, so
+$\abs{U_j}\le t\abs R\le T$. Call $v\in[0,e)$ good if
+$\abs{(v+R)\cap U_j}\le\abs R/2$. Since each pair in $R\times U_j$ determines
+at most one $v$, the sum of $\abs{(v+R)\cap U_j}$ over $0\le v<e$ is at most
+$\abs R\abs{U_j}$, and at least $e-2T=2T$ offsets are good. Record the set of all $y_{i+1}+v$
+for good $v$, and branch over those choices, taking $U_{j+1}=U_j\cup(v+R)$.
+After $t$ choices replace $R$ by $U_t$. Each step added at least $\abs R/2$
+points, proving the invariant.
+
+At each leaf record $\{y_0-u:u\in R\}$, a subset of $I_0$ of size at least
+$T/2^k$. Thus all recorded sets lie in $B$. There are at most
+$\sum_{j=0}^{kt}(4T)^j\le(4T+1)^{kt}$ nodes. Take $\Fam$ to consist of all
+the recorded sets. A set $D$ meeting them all can follow a branch whose
+recorded terms $y_i+v$ all lie in $D$. At the leaf, $D$ contains $y_0-u$ for
+some $u=v_1+\cdots+v_k$ such that $y_i+v_i\in D$ was chosen in round $i$.
+These $h$ terms have sum $n$. They are distinct since they lie in the
+disjoint intervals $I_0,\ldots,I_k$.
+\end{proof}
+
+\section{The stage lemma and the proof of Theorem~\ref{thm:main}}\label{sec:stage}
+
+For integers $x\ge1$ let $t(x)$ be the greatest integer $0\le t\le x$
+with $P_k(t)=(4t^k+1)^{kt}\le x$. Put $T(x)=t(x)^k$ and
+$w(x)=4h(h(T(x)+1)+1)$. These functions are nondecreasing and
+\begin{equation}\label{eq:budget}
+ (4T(x)+1)^{kt(x)}\le x .
+\end{equation}
+Set $C_k=1+k(5+k)$. For large $x$, $u=\fl{\log x/(C_k\log\log x)}$
+satisfies $u\le\log x$ and $\log(4u^k+1)\le(5+k)\log\log x$.
+Thus $\log P_k(u)\le k(5+k)\log x/C_k<\log x$, giving $t(x)\ge u$.
+
+At one stage use three consecutive scales and three lower bounds
+\begin{equation}\label{eq:scales}
+ b=a^{60},\quad c=b^{60},\qquad
+ m=\fl{a/(300h)},\quad p=\fl{a/(100h)},\quad f=\fl{b/(100h)} .
+\end{equation}
+Use $w=w(b)$ and $\delta=(h+2)w$. Put $D_h=10^5(h+2)^4$ and
+$a_0=\max(D_h^2,P_k(60))$. For $a\ge a_0$, $t(b)\ge60$ implies
+$T(b)^{120}\le b=a^{60}$. Since $w\le12h^2T(b)$, this gives
+$3000h(h+2)w\le D_h T(b)\le a$. Hence $b\ge10^5(h+2)$ and
+\begin{equation}\label{eq:margin}
+ 1\le m,\qquad m+10\delta\le p\le f,\qquad T(a)\le T(b)\le b.
+\end{equation}
+
+\begin{lemma}[One stage]\label{lem:stage}
+For $a\ge a_0$, let $S_1,\ldots,S_\ell\subseteq[p,b)$,
+where $0\le\ell\le b^2$ and $\abs{S_i}\ge T(a)/2^k$. There exist a
+set $B\subseteq[f,c)$, integers $y_1,\ldots,y_\ell\in[b,b^{55}]$, and
+a set of exceptional integers in $[b,b^{55}]$ containing the $y_i$,
+with the following properties.
+\begin{enumerate}
+\item Each nonexceptional $n\in[b,c)$ has a box of radius $w$ in $B$.
+\item Let $A\subseteq\N_0$ contain $B$ and all $S_i$, and suppose that
+$A\cap[b,b^{55}]\subseteq B$. Let $n$ be exceptional. It has at least
+$T(a)/2^k$ pairwise disjoint representations by $h$ distinct terms of
+$A$. Every representation of $n$ in $A$ with at most $h$ terms uses
+only terms at least $m$. At $n=y_i$ every such representation meets $S_i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from Lemma~\ref{lem:stage}]
+Start with $a=a_0$ and an empty list. For each nonexceptional $n\in[b,c)$
+apply Lemma~\ref{lem:box} to one box with $t=t(b)$. By \eqref{eq:budget} this
+gives at most $b$ sets per $n$ and at most $cb\le c^2$ in all, each in
+$[f,c)$ of size at least $T(b)/2^k$. Pass them to the next stage
+$(b,c,c^{60})$. Make finite choices in lexicographic order.
+
+Put $A=\bigcup B$ over all stages. Earlier terms are below $b$, and later
+ones are at least $\fl{c/(100h)}>b^{55}$. Thus Lemma~\ref{lem:stage}
+applies to $A$ at every stage. The intervals $[b,c)$ partition a tail of
+$\N$. Both cases give at least $T(a)/2^k$ disjoint representations with
+distinct terms. Since $n<a^{3600}$, we have
+$\log n/\log\log n\le3600\log a/\log\log a\le7200C_kt(a)$, where the last
+inequality holds for large $a$ by the bound on $t$. This gives part~(i) with
+$c_h=(14400C_k)^{-k}$.
+
+Take $\Rule,D,F$ as in part~(ii). Eventually $b$ exceeds the threshold for
+$D$, and $m$ exceeds all of $F\cup(D\setminus A)\cup\{0\}$. Thus
+Lemma~\ref{lem:stage} applies also to $A\cup D\cup\{0\}$. At an exceptional
+$n$, pad a representation in $D$ that belongs to $\Rule$ with zeros to
+length $h$. Every term is at least $m$, so no zero was added and all terms
+avoid $F$. At a nonexceptional $n$, $D$ meets every member $S$ of the family
+for $n$, because a representation in $D$ of the target of $S$ at the next
+stage meets $S$. Lemma~\ref{lem:box} gives $h$ distinct elements of $D\cap B$
+with sum $n$. Their set belongs to $\Rule$, and they avoid $F$ since
+$f\ge m$.
+
+For part~(iii) take a stage with $b\ge L$. The odd number $2b+1\in[b,c)$ is
+nonexceptional. The even numbers do not represent it, so they miss some
+member $S$ of its family. Thus $S\subseteq[f,c)$ consists of odd numbers, and
+$f>\delta>h$ by \eqref{eq:margin}. Let $y\in[c,c^{55}]$ be the target of $S$
+at the next stage. Lemma~\ref{lem:stage} applies there to
+$U=A\cup[0,c)\cup(c^{55},\infty)$, which agrees with $A$ on $[c,c^{55}]$.
+Suppose that $y$ has a representation in $U$ of length $j<h$. Lower each term
+in $S$ by $1$, which gives an even number in $[0,c)$, and add one term equal
+to the number of lowered terms, which is at most $j<f$. The result is a
+representation of $y$ in $U$ of length at most $h$ that avoids $S$, a
+contradiction. So every representation of $y$ of length less than $h$ has a
+term $x\notin U$, that is, $x\notin A$ and $x\ge c>L$. If $D\setminus A$ is
+finite and $L$ exceeds its elements, $y$ is not a sum of fewer than $h$
+elements of $D$.
+Each stage uses only finite integer operations. To decide membership of
+$n$, stop once $f>n$, since $f$ increases without bound; the first scale
+already makes this impractical.
+\end{proof}
+
+\section{Construction of one stage}\label{sec:construction}
+
+It remains to prove Lemma~\ref{lem:stage}. Write $h=r+3$. Besides a
+three-term part, the construction uses $r$ further terms called pads.
+
+\head{Scales and targets}
+Use the following integer parameters.
+\[
+\begin{array}{c|rrrrrrrrrr}
+ \text{parameter}&P&W&Z&K&Q&M&L&H&J&U\\
+ \hline
+ \text{exponent of } b&4&7&10&12&14&16&18&22&25&50
+\end{array}
+\]
+Thus $P=b^4$ and $U=b^{50}$. For $b\ge10^5(h+2)$ the powers give
+\begin{gather*}
+ 10^4b\le P,\quad 10b^2P\le W,\quad 10^4(b+2)W\le Z,\quad
+ 10^4Z\le M,\quad 10^3JM\le U,\quad 10^4hU\le b^{55}<c,\\
+ h(2Z+1)\le K,\qquad
+ 10hK\le Q,\quad 10hQ\le L,\quad 10hL\le H,\quad 10hH\le J.
+\end{gather*}
+These and \eqref{eq:margin} suffice below; little-$o$ notation refers to
+the growing slack at fixed $h$.
+Define
+\[
+ d=3328U,\qquad Y=rd+1664U,\qquad y_i=Y+iP\quad(1\le i\le\ell).
+\]
+The $y_i$ are the \emph{targets}. Call $n$ \emph{exceptional} if
+$\abs{n-y_i}\le\delta$ for some $i$, and \emph{ordinary} otherwise.
+As $\ell P+\delta\le b^2P+\delta\le W$, every exceptional $n$ satisfies
+$\abs{n-Y}\le W$ and lies in $[b,b^{55}]$.
+We use the larger interval $I=\win Y{4W}$ for the construction.
+
+\head{The four rows}
+Put
+\[
+ \Dplus=r(HM+w)+3W,\qquad \Dminus=r(LM+w)+3W .
+\]
+Both are $o(U)$. Start with the four rows
+\begin{equation}\label{eq:rows}
+\begin{array}{c|l@{\qquad}c|l}
+ 0 &[0,128U-\Dplus] & 1 &[256U+\Dminus,320U]\\
+ 2 &[704U,768U] &3 &[968U,1024U-\Dplus].
+\end{array}
+\end{equation}
+Modify only row $0$: (1) delete $\win{jP}{2b}$ for $1\le j\le b^2$;
+(2) inside $[Z-16W,Z+16(b+1)W]$ retain only $\win Z w$ and the $b$ points
+$z_i=Z+16iW$ for $1\le i\le b$; (3) delete $\win{jM}{4Z}$ for $1\le j\le J$.
+The three regions are disjoint and contained in $(b,U)$. We call the
+remaining points of row $0$ \emph{low}. In particular $[0,b]$ is low.
+
+\head{Pads and left terms}
+Use the set of offsets
+\[
+ \mathcal V=\{iM:0\le i\le K\}\ \cup\
+ \{iM+e:i\in\{-L,Q,H\},\ \abs e\le w\}.
+\]
+Take all pads in $d+\mathcal V$ and all left terms in $496U+\mathcal V$.
+
+\head{Right terms}
+For each $n_0\in I$ take all values
+\begin{equation}\label{eq:right}
+ 1168U+(n_0-Y)-s-jM+e
+\end{equation}
+allowed by any row of the following table. In every row $j$ is an integer.
+\[
+\begin{array}{llll}
+ \toprule
+ \text{Condition}&s&j&e\\
+ \midrule
+ n_0=y_i&s\in S_i&0\le j\le hK&0\\
+ n_0\text{ is not a target}&s\in\{z_1,\ldots,z_b\}&0\le j\le hK&0\\
+ n_0\text{ is ordinary}&s=Z&0\le j\le hQ&\abs e\le w\\
+ \bottomrule
+\end{array}
+\]
+The last two rows can both apply. Since $s\le2Z$ and $hHM=o(U)$, left
+terms, right terms and pads lie within $o(U)$ of $496U,1168U,d$ respectively.
+
+\head{Definition of $B$}
+Let $B$ be $[f,c)$ intersected with the union of the four rows after
+deletion, the pads, the left and right terms, and $[Y+16U,c)$.
+
+\section{Coverage}\label{sec:coverage}
+
+Call $x$ an available center if $\win xw\subseteq B$. To give a box it
+suffices to sum $h$ available centers, allowing repetitions.
+
+\head{The interval $I$}
+If $n\in I$ is ordinary, take $Z$, the left term $496U+QM$,
+$r$ copies of $d+QM$, and the right term \eqref{eq:right} with $n_0=n$,
+$s=Z$, $j=(r+1)Q$ and $e=0$. These $h$ centers sum to $n$, since $496+1168=1664$.
+Each has its full window in $B$.
+
+If $n=y_i$, use each $s\in S_i$ in turn. At any other exceptional $n$
+use each $s\in\{z_1,\ldots,z_b\}$. In either case use $s$ itself, then
+a left term and $r$ pads with respective offsets
+$hsM,(hs+1)M,\ldots,(hs+r)M$. Use \eqref{eq:right} with $n_0=n$, $e=0$ and
+$j=\sum_{\nu=0}^r(hs+\nu)$. All the coefficients $hs+\nu$ belong to
+$[0,K]$, and $j\le hK$. The sum is $n$ and all terms
+belong to $A$ since $S_i\subseteq A$ and $z_1,\ldots,z_b\in B$.
+The different types of terms lie in disjoint ranges. The coefficient intervals
+$[hs,hs+r]$ for different $s$ are disjoint and the right term decreases
+strictly with $s$. This gives the desired disjoint family with distinct
+terms, since $\abs{S_i}\ge T(a)/2^k$ and $b\ge T(a)$.
+
+\head{The lower range $b\le n\le64U$}
+The point $4f$ is an available center. Use $h-2$ copies of it and set
+$u=\fl{n/3}$ and $v=n-(h-2)4f-u$. For the remaining centers try $u+\tau,v-\tau$ with
+$\tau\in\{0,\sigma,2\sigma\}$ according to the table
+\[
+\begin{array}{c|c|c}
+ \text{range}& \sigma&\text{possible forbidden region}\\
+ \hline
+ 2n<P&1&\text{none}\\
+ P\le 2n<Z&100b&\text{near multiples of }P\\
+ Z\le 2n<M&100(b+2)W&\text{near }Z\\
+ M\le 2n&100Z&\text{near multiples of }M .
+\end{array}
+\]
+In all cases $20\sigma\le n$ and $4hf\le b/25$, so each candidate lies
+in $[n/8,n]$. Its window lies in the original row $0$ above $f$.
+To verify the last column, the lowest group of gaps ends at
+$b^2P+2b=o(Z)$ and the next ends at $Z+16(b+1)W=o(M)$. Thus when
+$2n$ reaches $Z$ or $M$, respectively, the preceding groups are
+already below $n/8-w$. Later groups start beyond $n+w$ until their
+indicated range. Even enlarged by $w$, each relevant gap lies within
+$\sigma/4$ of its indicated center, and distinct such centers are more than
+$4\sigma$ apart. Hence each of the two moving terms can spoil at most one
+choice of $\tau$. Some choice works for both.
+
+\head{The remaining ranges}
+Use units of $U$ for the next two displays. Rows $0,1,2,3$ contain
+the following intervals of available centers, in that order,
+\[
+ [8,127],\quad [257,319],\quad [705,767],\quad [969,1023].
+\]
+Here $[x,y]$ denotes all integers from $xU$ through $yU$. Sums of integer
+intervals contain every intermediate integer. Writing $022$, for example,
+for one term from row $0$ and two terms from row $2$, we have
+\[
+\begin{array}{c|c@{\qquad}c|c@{\qquad}c|c@{\qquad}c|c}
+000 &[24,381]&001 &[273,573]&011 &[522,765]&002 &[721,1021]\\
+003 &[985,1277]&013 &[1234,1469]&022 &[1418,1661]&122 &[1667,1853].
+\end{array}
+\]
+The first seven intervals cover $[24,1661]$. Adding either row $0$ or
+row $3$ to each of $[24,1661]$ and $[1667,1853]$ covers $[32,2876]$
+by four terms. The sums $0233,0333,1333,2233$ give respectively
+$[2651,2940]$, $[2915,3196]$, $[3164,3388]$, $[3348,3580]$.
+Thus four terms cover $[32,3580]$.
+
+Returning to integer units, for $0\le j\le r$ the sums of $j+3$
+available centers cover
+\begin{equation}\label{eq:induction}
+ [32U+4jf,\ 1661U+j(d+HM)] .
+\end{equation}
+The case $j=0$ follows from the triples. To pass from $j$ to $j+1$,
+add the pad center $d+HM$ to \eqref{eq:induction}. The lower end of
+this translate overlaps the interval of four-term sums plus $j$ copies
+of $4f$, since $32U+d+HM<3580U$. Their union gives the claim.
+
+At $j=r$ the left endpoint in \eqref{eq:induction} is below $64U$.
+With $r$ copies of $d+HM$, extend the $022$ sum up to the full upper
+endpoints of its rows less $w$ in each. It reaches
+\[
+ r(d+HM)+1664U-\Dplus-3w=Y-3W-hw\ge Y-4W.
+\]
+On the other side use $122$ and $r$ copies of $d-LM$. Its first possible
+sum after allowing the three margins is
+\[
+ r(d-LM)+1664U+\Dminus+3w=Y+3W+hw\le Y+4W,
+\]
+and its upper end is at least $r(d-LM)+1853U>Y+64U$. Finally, for
+$Y+64U\le n<c$, take $h-1$ copies of $4f$ and the remaining center
+$n-4(h-1)f$. Its window lies in $[Y+16U,c)$ since $w\le4(h-1)f\le b$.
+This proves the coverage assertions, also when $r=0$.
+
+\section{Excluding unintended representations}\label{sec:exclusion}
+
+Let $A$ satisfy the hypotheses in part~(2) of Lemma~\ref{lem:stage}.
+Fix $n$ with $\abs{n-y_i}\le\delta$. Take any representation of $n$ in
+$A$ with at most $h$ terms and append zeros to make $h$ terms.
+Terms below $b$ are low. The others lie in $[b,n]\subseteq[b,b^{55}]$
+and hence in $B$. The interval starting at $Y+16U$ is impossible since
+$\abs{n-Y}\le W$.
+
+\head{The number of pads}
+Every nonpad is at most $1216U$, and all pad deviations from $d$ sum
+in absolute value to at most $h(HM+w)=o(U)$. More than $r$ pads
+would exceed $n$. With $r-j$ pads, $j\ge1$, the sum is at most
+$(r-j)d+(3+j)1216U+o(U)<Y-W$, because $4\cdot1216<3328+1664$ and $1216<3328$. Exactly $r$ pads
+occur. The sum of the three remaining terms lies in
+\begin{equation}\label{eq:fit}
+ [1664U+2W-\Dplus,\ 1664U-2W+\Dminus],
+\end{equation}
+by the extreme pad offsets $-LM-w$ and $HM+w$.
+
+\head{The three other terms}
+They must be one low term $v$, one left term and one right term.
+Here are the interval checks, again using units of $U$.
+With three terms from \eqref{eq:rows}, the only triples whose uncut
+intervals contain $1664$ are $022$, $113$ and $122$. Indeed those with
+upper endpoint at most $1664$ are
+\[
+ 000,\ 001,\ 002,\ 003,\ 011,\ 012,\ 013,\ 022,\ 111,\ 112,\ 113.
+\]
+Only $022$ and $113$ attain that endpoint, and each loses $\Dplus/U$
+from it. Among the others $122$ starts at $1664+\Dminus/U$ and
+all remaining triples start at or above $1672$. This excludes
+\eqref{eq:fit} for all triples of rows.
+
+One left term with two rows would require the rows to sum to $1168+o(1)$,
+in the gap $(1152,1224)$ of their pair sums. One right term with two rows would
+require $496+o(1)$, in the gap $(448,512)$. Two left terms with a row
+would require a row at $672+o(1)$, in $(320,704)$. Three left terms
+fall short. Two right terms or two left terms and a right term
+already exceed $1664+o(1)$, since $2\cdot496+1168=2160$.
+Thus one left and one right term occur. Their coefficients sum to $1664$,
+so the remaining term is $o(U)$ and must be low.
+
+\head{The coefficients of $M$}
+Choose any description \eqref{eq:right} of the right term. Let $q$
+be the sum of the coefficients of $M$ in the left term and the $r$
+pads, and let $u$ be the sum of their errors. We obtain
+\begin{equation}\label{eq:identity}
+ v=s+n-n_0+(j-q)M-e-u,\qquad \abs u\le(r+1)w.
+\end{equation}
+Here $\abs{j-q}\le hQ+hH\le J$, and
+$\abs{s+n-n_0-e-u}\le2Z+5W+(r+2)w<4Z$. A negative difference $j-q$
+would give $v<0$ and a positive one would put $v$ in a deleted
+$M$-interval. Consequently $j=q$.
+
+In the first two rows of the table for \eqref{eq:right} we have $e=0$
+and $0\le q\le hK$. In this range $u=0$ as well. Indeed a coefficient
+$H$ would give $q\ge H-hL>hK$. With $H$ absent, a coefficient $-L$
+would give $q\le-L+hQ<0$. Once these two are excluded, a coefficient
+$Q$ would give $q\ge Q>hK$. All remaining offsets are exact multiples
+of $M$. This argument allows arbitrary repetitions.
+
+\head{The low term}
+We finish by considering the three rows of the table.
+\begin{enumerate}
+\item If $n_0=y_{i'}$ and $s\in S_{i'}$, then
+$v=s+(i-i')P+(n-y_i)$. For $i<i'$ this is negative. For $i>i'$
+it lies within $b+\delta\le2b$ of $(i-i')P$ and is excluded by the
+first deletion. Hence $i=i'$, giving $v\ge p-\delta\ge m$ and,
+at $n=y_i$, $v=s\in S_i$.
+\item If $n_0$ is not a target and $s$ is one of the isolated points
+$z_1,\ldots,z_b$, then $\abs{v-s}=\abs{n-n_0}\le5W$. The only low point within
+$5W$ of $s$ is $s$ itself. Thus $v=s\ge m$ and $n=n_0$ is not a target.
+\item If $n_0$ is ordinary and $s=Z$, then $\abs{v-Z}\le6W$.
+By the second deletion $\abs{v-Z}\le w$, in particular $v\ge m$.
+At $n=y_i$, equation \eqref{eq:identity} would give
+$\abs{n_0-y_i}\le w+w+(r+1)w=hw<\delta$, a contradiction.
+\end{enumerate}
+All other terms exceed $m$. In particular no appended zero can occur.
+Every representation at a target meets its assigned set, and every term
+in an exceptional representation is at least $m$. This proves
+Lemma~\ref{lem:stage} and completes the construction. \hfill$\square$
+
+\section{Formal verification}\label{sec:lean}
+
+Theorem~\ref{thm:main} is formalized in Lean~4 \cite{dMU21} with Mathlib
+\cite{Mat20}, versions 4.24.0. The repository \cite{Ve26} holds the sources,
+logs and checksums, and \code{bash lean/verify.sh} reruns the checks. The file
+\code{lean/AllChecks.lean} (6,199 lines, importing only Mathlib) contains all
+35 modules and compiles with warnings treated as errors; its 97
+\code{\#print axioms} reports list only \code{propext}, \code{Classical.choice}
+and \code{Quot.sound}. All 1,285 project declarations were also replayed by
+the kernel, with the 18,471 constants they use, from an empty environment.
+The main statements are \code{StatementAudit.disjoint\_counterexample}
+((i), and (ii) for subbases of $A$, in library definitions only), \code{SourceCheck.no\_threshold}
+(Problem~3 with its nondecreasing $h$-tuples),
+\code{DisjointBasis.Strict.quantitative} and \code{every\_rule} ((i) and (ii)
+for every rule $\Rule$), \code{OrderCheck.true\_order} ((iii)) and
+\code{StrictReview.ent95\_strict}. The witness \code{Strict.member} is
+computed by a search through finite stage data in a fixed order; the formal
+proof shows that suitable data exist, but we do not claim that this witness
+equals the set given by the lexicographic choices of Section~\ref{sec:stage}.
+The script \code{scripts/check\_intervals.py} rechecks the tables of
+Sections~\ref{sec:construction}--\ref{sec:exclusion} in exact arithmetic,
+reading this source file.
+
+\subsection*{AI assistance and provenance disclosure}
+Large language models were used extensively for proof exploration, the Lean~4
+formalization, the literature search and the preparation of this manuscript.
+Theorem~\ref{thm:main} and the answer to Problem~3 as printed are
+verified by the Lean~4.24.0 kernel against the explicit definitions in
+\cite{Ve26}, with no \code{sorry} and only the three standard axioms. How these definitions match the informal conventions of
+\cite{ErNa88} and later formulations, made explicit in Section~1, is a
+mathematical judgment for the reader.
+\endgroup
+
+\begin{thebibliography}{ErNaTe95}
+\footnotesize
+\setlength{\itemsep}{0pt}
+\bibitem[Bl]{Bl}
+T.~F. Bloom, \emph{Erd\H{o}s Problem \#870},
+\url{https://www.erdosproblems.com/870}, accessed 15 December 2026.
+
+\bibitem[ChYa26]{ChYa26}
+S.-Q. Chen and Q.-H. Yang, \emph{On a problem of Erd\H{o}s and Nathanson
+related to minimal asymptotic bases of order $h$},
+\href{https://arxiv.org/abs/2609.08706}{arXiv:2609.08706}, 2026.
+
+\bibitem[dMU21]{dMU21}
+L.~de Moura and S.~Ullrich,
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{\emph{The Lean~4 theorem
+prover and programming language}}, Automated Deduction -- CADE~28, Lecture
+Notes in Comput. Sci., Springer, 2021, 625--635.
+
+\bibitem[EPai]{EPai}
+erdosproblems.ai, \emph{Problem 870}, wiki page E0870, updated 5 December 2026,
+\url{https://erdosproblems.ai/wiki/problems/additive_bases/E0870}.
+
+\bibitem[Er89]{Er89}
+P.~Erd\H{o}s,
+\href{https://doi.org/10.1111/j.1749-6632.1989.tb16392.x}{\emph{Some problems
+and results on combinatorial number theory}}, Ann. New York Acad. Sci.
+\textbf{576} (1989), 132--145.
+
+\bibitem[Er92]{Er92}
+P.~Erd\H{o}s, \href{https://doi.org/10.46298/hrj.1992.125}{\emph{Some of my
+forgotten problems in number theory}}, Hardy--Ramanujan J. \textbf{15} (1992),
+34--50.
+
+\bibitem[ErNa78]{ErNa78}
+P.~Erd\H{o}s and M.~B. Nathanson,
+\href{https://doi.org/10.1090/S0002-9939-1978-0485761-6}{\emph{Sets of natural
+numbers with no minimal asymptotic bases}}, Proc. Amer. Math. Soc. \textbf{70}
+(1978), 100--102.
+
+\bibitem[ErNa79]{ErNa79}
+P.~Erd\H{o}s and M.~B. Nathanson,
+\href{https://doi.org/10.1007/BFb0062704}{\emph{Systems of distinct
+representatives and minimal bases in additive number theory}}, Number Theory,
+Carbondale 1979, Lecture Notes in Math. \textbf{751}, Springer, 1979, 89--107.
+
+\bibitem[ErNa79b]{ErNa79b}
+P.~Erd\H{o}s and M.~B. Nathanson,
+\href{https://doi.org/10.1016/0022-314X(79)90039-8}{\emph{Bases and nonbases of
+square-free integers}}, J. Number Theory \textbf{11} (1979), 197--208.
+
+\bibitem[ErNa80]{ErNa80}
+P.~Erd\H{o}s and M.~B. Nathanson,
+\href{https://doi.org/10.1016/0022-314X(80)90048-7}{\emph{Minimal asymptotic
+bases for the natural numbers}}, J. Number Theory \textbf{12} (1980), 154--159.
+
+\bibitem[ErNa87]{ErNa87}
+P.~Erd\H{o}s and M.~B. Nathanson,
+\href{https://doi.org/10.1007/BFb0072974}{\emph{Problems and results on minimal
+bases in additive number theory}}, Number Theory, Lecture Notes in Math.
+\textbf{1240}, Springer, 1987, 87--96.
+
+\bibitem[ErNa88]{ErNa88}
+P.~Erd\H{o}s and M.~B. Nathanson,
+\href{https://doi.org/10.1016/0022-314X(88)90088-1}{\emph{Partitions of bases
+into disjoint unions of bases}}, J. Number Theory \textbf{29} (1988), 1--9.
+
+\bibitem[ErNa88b]{ErNa88b}
+P.~Erd\H{o}s and M.~B. Nathanson,
+\href{https://doi.org/10.1215/ijm/1255989006}{\emph{Minimal asymptotic bases
+with prescribed densities}}, Illinois J. Math. \textbf{32} (1988), 562--574.
+
+\bibitem[ErNa89]{ErNa89}
+P.~Erd\H{o}s and M.~B. Nathanson,
+\href{https://doi.org/10.4064/aa-52-4-399-406}{\emph{Additive bases with many
+representations}}, Acta Arith. \textbf{52} (1989), 399--406.
+
+\bibitem[ErNaTe95]{ErNaTe95}
+P.~Erd\H{o}s, M.~B. Nathanson and P.~Tetali,
+\href{https://doi.org/10.4064/aa-69-3-243-258}{\emph{Independence of solution
+sets and minimal asymptotic bases}}, Acta Arith. \textbf{69} (1995), 243--258.
+
+\bibitem[FC]{FC}
+google-deepmind/formal-conjectures, pull request \#8401, \emph{formalize
+Erd\H{o}s Problem 870}, opened 27 November 2026,
+\url{https://github.com/google-deepmind/formal-conjectures/pull/8401}.
+
+\bibitem[Gr96]{Gr96}
+R.~L. Graham, \href{https://doi.org/10.1007/978-1-4612-2418-1_12}{\emph{A
+remark on a paper of Erd\H{o}s and Nathanson}}, Number Theory: New York Seminar
+1991--1995, Springer, 1996, 177--179.
+
+\bibitem[Ha56]{Ha56}
+E.~H\"artter, \href{https://doi.org/10.1515/crll.1956.196.170}{\emph{Ein
+Beitrag zur Theorie der Minimalbasen}}, J. Reine Angew. Math. \textbf{196}
+(1956), 170--204.
+
+\bibitem[Ji88]{Ji88}
+X.-D. Jia, \href{https://doi.org/10.1090/S0002-9939-1988-0958037-4}{\emph{Simultaneous
+systems of representatives for finite families of finite sets}}, Proc. Amer.
+Math. Soc. \textbf{104} (1988), 33--36.
+
+\bibitem[La26]{La26}
+D.~Larsen, \emph{Three questions of Erd\H{o}s--Nathanson on asymptotic bases
+of order~$2$}, \href{https://arxiv.org/abs/2603.03472}{arXiv:2603.03472}, 2026.
+
+\bibitem[LaLa26]{LaLa26}
+D.~Larsen and M.~Larsen, \emph{Robust additive bases without minimal
+subbases}, \href{https://arxiv.org/abs/2601.18507}{arXiv:2601.18507}, 2026.
+
+\bibitem[Mat20]{Mat20}
+The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{\emph{The
+Lean mathematical library}}, Proc. 9th ACM SIGPLAN Int. Conf. on Certified
+Programs and Proofs (CPP 2020), ACM, 2020, 367--381.
+
+\bibitem[Na74]{Na74}
+M.~B. Nathanson, \href{https://doi.org/10.1016/0022-314X(74)90028-6}{\emph{Minimal
+bases and maximal nonbases in additive number theory}}, J. Number Theory
+\textbf{6} (1974), 324--333.
+
+\bibitem[Na88]{Na88}
+M.~B. Nathanson, \href{https://doi.org/10.1090/S0002-9939-1988-0955030-2}{\emph{Simultaneous
+systems of representatives for families of finite sets}}, Proc. Amer. Math.
+Soc. \textbf{103} (1988), 1322--1326.
+
+\bibitem[Na89a]{Na89a}
+M.~B. Nathanson, \href{https://doi.org/10.1007/BFb0083574}{\emph{Additive
+problems in combinatorial number theory}}, Number Theory, Lecture Notes in
+Math. \textbf{1383}, Springer, 1989, 123--139.
+
+\bibitem[Na89b]{Na89b}
+M.~B. Nathanson, \href{https://doi.org/10.1111/j.1749-6632.1989.tb16424.x}{\emph{Two
+applications of combinatorics to number theory}}, Ann. New York Acad. Sci.
+\textbf{576} (1989), 408--410.
+
+\bibitem[Na90]{Na90}
+M.~B. Nathanson, \href{https://doi.org/10.1016/0012-365X(90)90034-F}{\emph{Simultaneous
+systems of representatives and combinatorial number theory}}, Discrete Math.
+\textbf{79} (1989/90), 197--205.
+
+\bibitem[Na23]{Na23}
+M.~B. Nathanson, \emph{Extremal problems and the combinatorics of sumsets},
+\href{https://arxiv.org/abs/2310.18277v3}{arXiv:2310.18277v3}, 2023, revised
+2025.
+
+\bibitem[OMA26]{OMA26}
+Open Math Agents,
+\href{https://github.com/lefttosolve2/open-math-agents/blob/038ecfb6e4ab2a419ed5781141856760c23e6002/proofs/erdos-870.lean}{\texttt{proofs/erdos-870.lean}},
+pull request \#235640 by \texttt{deetilya}, merged 9 December 2026 (commit
+\texttt{038ecfb6}); proof by \texttt{bufoproover} (\#195644), statement by
+\texttt{shc261392}.
+
+\bibitem[St55]{St55}
+A.~St\"ohr, \href{https://doi.org/10.1515/crll.1955.194.40}{\emph{Gel\"oste
+und ungel\"oste Fragen \"uber Basen der nat\"urlichen Zahlenreihe.~I, II}},
+J. Reine Angew. Math. \textbf{194} (1955), 40--65, 111--140.
+
+\bibitem[Tu26]{Tu26}
+D.~C. Turturean, \emph{Additive bases with many representations and no
+minimal subbasis: A negative answer to Erd\H{o}s Problem \#870}, preprint and
+Lean~4 formalization, v1.0.0, 18 June 2026, commit \texttt{a732dee4fb},
+\url{https://github.com/davidturturean/erdos-870}; credits GPT-5.4-Pro,
+GPT-5.5-Pro, Codex and Claude Code.
+
+\bibitem[Ve26]{Ve26}
+G.~Vengrovski, \emph{erdos-870-disjoint-bases}, GitHub repository, 2026,\newline
+\url{https://github.com/georgevenven/erdos-870-disjoint-bases}.
+\end{thebibliography}
+\end{document}

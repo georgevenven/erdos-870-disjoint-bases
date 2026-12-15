@@ -1,0 +1,7 @@
+Checked file paper/main.tex
+LaTeX SHA-256 5a038775554336cbe1f00ccf372435b8f1a2b81428c537a3cb423d6147b3bbdc
+Coverage ranges [(24, 1661), (1667, 1853)] [(32, 3580)]
+Both cuts leave the required gap of 2W.
+Uncut endpoint triples {'022': (1408, 1664), '113': (1480, 1664), '122': (1664, 1856)}
+Classified 56 unordered triple types with repetition. Survivor ['0LR']
+PASS. These checks only concern the finite interval template.

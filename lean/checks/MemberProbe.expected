@@ -1,0 +1,28 @@
+[99452, 212975, 369028]
+'proofOnlyControl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DisjointBasis.Effective.member' depends on axioms: [propext, Classical.choice, Quot.sound]
+classicalControl: 8 constants in the computational fragment, 4 definitions unfolded
+axioms: [Classical.choice]
+opaque: []
+theorems in relevant position: []
+marked noncomputable: [classicalControl, Classical.propDecidable]
+well-founded recursion: []
+implemented_by: []
+extern: []
+proofOnlyControl: 2 constants in the computational fragment, 1 definitions unfolded
+axioms: []
+opaque: []
+theorems in relevant position: []
+marked noncomputable: []
+well-founded recursion: []
+implemented_by: []
+extern: []
+DisjointBasis.Effective.member: 313 constants in the computational fragment, 253 definitions unfolded
+axioms: []
+opaque: []
+theorems in relevant position: []
+marked noncomputable: []
+well-founded recursion: []
+implemented_by: [(List.sublists, List.sublistsFast)]
+extern: [Nat.div, Nat.add, Nat.sub, Nat.pred, Nat.pow, Nat.mul, Nat.decLt, Nat.decEq, Nat.beq, Nat.decLe, Nat.ble]
+Member diagnostics passed

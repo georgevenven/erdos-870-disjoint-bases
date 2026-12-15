@@ -1,0 +1,18 @@
+# Lean: build output, package checkouts and verification run directories
+.lake/
+lean/.lake/
+
+# LaTeX: paper/build.sh writes all auxiliary files to paper/build/
+paper/build/
+*.aux
+*.log
+!verification/*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Python
+__pycache__/
+*.pyc

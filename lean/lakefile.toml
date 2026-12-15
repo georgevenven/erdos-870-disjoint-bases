@@ -1,0 +1,23 @@
+name = "disjoint"
+version = "0.1.0"
+defaultTargets = ["Disjoint", "StatementAudit", "Question", "IntegerChoice", "Effective"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.24.0"
+
+[[lean_lib]]
+name = "Disjoint"
+
+[[lean_lib]]
+name = "StatementAudit"
+
+[[lean_lib]]
+name = "Question"
+
+[[lean_lib]]
+name = "IntegerChoice"
+
+[[lean_lib]]
+name = "Effective"

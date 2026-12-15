@@ -1,0 +1,90 @@
+
+== Toolchain
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Python 3.14.4
+
+== Integrity of the committed files
+verification/SHA256SUMS: all 57 listed files match
+
+== Static scan of the proof sources
+38 proof files: no sorry, admit, axiom, native_decide, unsafe, opaque, extern, partial or metaprogramming
+
+== Mathlib v4.24.0 environment
+Pinned Mathlib revision f897ebcf72cd16f89ab4577d0c826cd14afaafc7 (lean/lake-manifest.json)
+Logs in lean/.lake/verify/run-Ssycqarn
+
+== Single-file check: AllChecks.lean (6199 lines, 35 modules, only Mathlib imports)
+Compiled with warnings as errors in 115 s: 97 axiom reports, all within
+[propext, Classical.choice, Quot.sound], identical to verification/axioms.log
+
+== Exact interval arithmetic printed in paper/main.tex
+Checked file paper/main.tex
+LaTeX SHA-256 5a038775554336cbe1f00ccf372435b8f1a2b81428c537a3cb423d6147b3bbdc
+Coverage ranges [(24, 1661), (1667, 1853)] [(32, 3580)]
+Both cuts leave the required gap of 2W.
+Uncut endpoint triples {'022': (1408, 1664), '113': (1480, 1664), '122': (1664, 1856)}
+Classified 56 unordered triple types with repetition. Survivor ['0LR']
+PASS. These checks only concern the finite interval template.
+
+== Modular build of the 35 modules into a fresh directory
+  Disjoint/Count          3 axiom reports
+  Disjoint/Forcing        2 axiom reports
+  Disjoint/Box            1 axiom reports
+  Disjoint/Matching       1 axiom reports
+  Disjoint/Stage          2 axiom reports
+  Disjoint/Global         4 axiom reports
+  Disjoint/Rate           3 axiom reports
+  Disjoint/Conclusion     3 axiom reports
+  Disjoint/Grid           0 axiom reports
+  Disjoint/Digits         2 axiom reports
+  Disjoint/Zones          0 axiom reports
+  Disjoint/Geometry       1 axiom reports
+  Disjoint/Separation     1 axiom reports
+  Disjoint/Intervals      1 axiom reports
+  Disjoint/Low            1 axiom reports
+  Disjoint/MainRange      1 axiom reports
+  Disjoint/Middle         2 axiom reports
+  Disjoint/PackSpecial    2 axiom reports
+  Disjoint/Local          1 axiom reports
+  Disjoint/Parameters     2 axiom reports
+  Disjoint/Source         2 axiom reports
+  Disjoint/Maximal        3 axiom reports
+  Disjoint                3 axiom reports
+  StatementAudit          1 axiom reports
+  Question                3 axiom reports
+  IntegerChoice           3 axiom reports
+  Effective               6 axiom reports
+  StrictBox               2 axiom reports
+  StrictStage             2 axiom reports
+  StrictEffective         4 axiom reports
+  StrictDeletion          3 axiom reports
+  StrictMain              3 axiom reports
+  ReviewProbe            17 axiom reports
+  Robust                  8 axiom reports
+  OrderCheck              4 axiom reports
+35 modules: the same 97 axiom reports as the single file
+
+== Diagnostics compared with their audited output
+  checks/Corollaries.lean: output identical to checks/Corollaries.expected
+  checks/MemberProbe.lean: output identical to checks/MemberProbe.expected
+  checks/StrictProbe.lean: output identical to checks/StrictProbe.expected
+
+== Kernel replay of all project declarations, then of their closure from an empty environment
+Read 1285 project declarations from 35 files
+Theorem entries 1048, unsafe entries 0
+Matched 1285 declaration types and values against the kernel environment
+Axioms used across all project declarations #[propext, Quot.sound, Classical.choice]
+Empty-environment replay passed. Matched 18471 constants
+
+== Single-file editions regenerated from the modules
+Assembled 27 + 5 + 3 modules into .lake/verify/run-Ssycqarn/assembled/{Erdos870,Strict870,AllChecks}.lean
+  Erdos870.lean: byte-identical
+  Strict870.lean: byte-identical
+  AllChecks.lean: byte-identical
+
+== Standalone checks of Erdos870.lean and Strict870.lean
+  Erdos870.lean: 54 axiom reports, identical to the first 54 of AllChecks.lean
+  Strict870.lean: 68 axiom reports, identical to the first 68 of AllChecks.lean
+
+== PASS (528 s)
+All 35 modules, the kernel replay, the diagnostics, the three single-file editions and the interval arithmetic were verified.
