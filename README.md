@@ -20,7 +20,7 @@ This gives a negative answer to [Erdős and Nathanson (1988), §3, Problem 3, p.
 | Axiom audit | [verification/axioms.log](verification/axioms.log) | 97 `#print axioms` reports, each within `propext`, `Classical.choice`, `Quot.sound` |
 | Kernel replay | [verification/kernel-replay.log](verification/kernel-replay.log) | 1,285 project declarations (1,048 theorems), 18,471 constants from an empty environment |
 | Exact arithmetic | [scripts/](scripts/), [verification/arithmetic.log](verification/arithmetic.log) | every interval table of Sections 4–6, checked in exact arithmetic |
-| Full run | [verification/lean-replay.log](verification/lean-replay.log) | transcript of `bash lean/verify.sh --full --offline`: PASS in 528 s |
+| Full run | [Verification transcript](verification/lean-replay-v1.log) | All checks passed in 483 s on a fresh clone of the [23 December revision](https://github.com/georgevenven/erdos-870-disjoint-bases/tree/7f84e17ca24a1826bd24e2038dd36d930858a3fb) |
 
 ## The theorem
 
@@ -73,7 +73,7 @@ For any fixed order $h\ge3$, each construction below gives a counterexample to t
   - The representation count uses sorted lists of length at most 3.
 - **Conventions.** [Formal Conjectures PR #8401](https://github.com/google-deepmind/formal-conjectures/pull/8401) and the [Erdős Problems discussion of Koch's construction](https://erdosproblems.ai/wiki/problems/additive_bases/E0870/claims/2026_11_30_koch) distinguish the total count from the maximum disjoint count.
 
-The comparison makes no claim of priority. For $h=2$, the related "old problem" was settled negatively by Larsen and Larsen ([arXiv:2601.18507](https://arxiv.org/abs/2601.18507)). The paper covers the full lineage, from Stöhr (1955) and Härtter (1956) through Nathanson (1974), the Erdős–Nathanson papers of 1978–1989, Erdős–Nathanson–Tetali (1995) and Nathanson (2023), with page locators.
+The comparison makes no claim of priority. For $h=2$, the related "old problem" was settled negatively by Larsen and Larsen ([arXiv:2601.18507](https://arxiv.org/abs/2601.18507)). The paper discusses earlier work, from Stöhr (1955) and Härtter (1956) through Nathanson (1974), the Erdős–Nathanson papers of 1978–1989, Erdős–Nathanson–Tetali (1995) and Nathanson (2023), with page locators.
 
 ## Reproduce
 
@@ -98,7 +98,7 @@ On the first run the script fetches the Mathlib cache for the 13 imported Mathli
    - It replays all 1,285 project declarations in the kernel, then their closure from an empty environment, and compares the result with [verification/kernel-replay.log](verification/kernel-replay.log).
    - It regenerates `Erdos870.lean`, `Strict870.lean` and `AllChecks.lean` from the modules, byte for byte, and checks the first two on their own.
 
-On one core, the single-file compile took 115 s and the whole `--full` run took 528 s, not counting the download. [verification/lean-replay.log](verification/lean-replay.log) is the transcript of the [original 15 December run](https://github.com/georgevenven/erdos-870-disjoint-bases/tree/1b0c33ba50c2454e41b5e13c1a4afc878ba9f122), made with `--offline` against a local Mathlib v4.24.0 build. That transcript records the original TeX hash. The revised source has its own [arithmetic check](verification/arithmetic.log) and [checksums](verification/SHA256SUMS).
+The [full verification run](verification/lean-replay-v1.log) used a clean checkout of the [23 December revision](https://github.com/georgevenven/erdos-870-disjoint-bases/tree/7f84e17ca24a1826bd24e2038dd36d930858a3fb) with a local Mathlib v4.24.0 build. It passed in 483 s with one Lean thread. It reproduced the recorded axiom list, the kernel replay and the [arithmetic results](verification/arithmetic.log). The [15 December transcript](verification/lean-replay.log) records the TeX hash of the [original manuscript](https://github.com/georgevenven/erdos-870-disjoint-bases/tree/1b0c33ba50c2454e41b5e13c1a4afc878ba9f122).
 
 To rebuild the paper, run `bash paper/build.sh`. It needs `pdflatex` with standard TeX Live packages. It runs three passes in `paper/build/` and fails if the log reports any warning, overfull or underfull box, or undefined reference. To run only the arithmetic, use `python3 -I scripts/check_paper.py paper/main.tex`.
 
@@ -110,7 +110,7 @@ lean/          Lean 4 project: 35 modules (Disjoint/, Strict*, StatementAudit, Q
                diagnostics in checks/, the kernel replay in tools/ReplayTests.lean, verify.sh
 scripts/       check_intervals.py (exact interval arithmetic) and check_paper.py (runs it on the paper)
 paper/         main.tex (pdfLaTeX source), main.pdf, build.sh, Hexagon submission files
-verification/  SHA256SUMS, axioms.log, kernel-replay.log, arithmetic.log, lean-replay.log
+verification/  SHA256SUMS, axioms.log, kernel-replay.log, arithmetic.log, lean-replay.log, lean-replay-v1.log
 ```
 
 ## Scope of the checks
