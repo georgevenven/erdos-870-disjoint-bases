@@ -39,22 +39,23 @@
 
 \title[Disjoint representations without minimal subbases]{Disjoint representations in additive bases\\ without minimal subbases}
 \author{George Vengrovski}
-\date{15 December 2026}
+\date{15 December 2026, revised 23 December 2026}
 \subjclass[2020]{Primary 11B13; Secondary 11B34, 05D05, 68V15}
 \keywords{Asymptotic basis, minimal basis, disjoint representations, Lean~4}
 
 \begin{document}
 \begin{abstract}
-For every $h\ge3$ we construct a computable set $A$ of positive integers in
-which every large $n$ has at least $c_h(\log n/\log\log n)^{h-1}$ pairwise
-disjoint representations as a sum of $h$ distinct elements, yet every
-asymptotic basis contained in a finite enlargement of $A$ survives the removal
-of any finite set, so none is minimal. This holds with exactly or at most $h$
-summands, for strict bases and for every rule accepting all sums of $h$
-distinct elements, and $h$ is the least order of all these bases. It answers
-negatively, for every $h\ge3$, Problem~3 of Erd\H{o}s and Nathanson (1988) and
-its total-count versions, including Erd\H{o}s Problem~\#870. The proof is
-elementary and formally verified in Lean~4.
+For each $h\ge3$ we construct a computable set $A$ of positive integers
+such that every sufficiently large $n$ has at least
+$c_h(\log n/\log\log n)^{h-1}$ pairwise disjoint representations as a sum
+of $h$ distinct elements of $A$. Yet every asymptotic basis of order $h$
+contained in any finite enlargement of $A$ remains a basis after every
+finite deletion. Thus none is minimal. This answers Problem~3 of
+Erd\H{o}s and Nathanson (1988) negatively under the pairwise-disjoint
+interpretation. Earlier counterexamples to Erd\H{o}s Problem~\#870
+concern the total number of representations. Our result covers both
+exactly and at most $h$ summands, including strict bases, and the least
+order is $h$. The proof is elementary and formalized in Lean~4.
 \end{abstract}
 \maketitle
 \begingroup
@@ -80,15 +81,12 @@ that they exist, and Nathanson \cite{Na74} gave the first explicit examples
 \cite[\S3]{Na23}; see also \cite{ErNa78,ErNa79b,Bl}. By
 \cite[Thm.~2, p.~100]{ErNa79}, a basis of order $2$ with $r_2(A,n)>c\log n$
 for all large $n$, where $c>1/\log(4/3)$, contains a minimal one; here
-$f_2=r_2$, as distinct pairs with equal sums are disjoint. For larger $h$, Erd\H{o}s and Nathanson asked
-\cite[\S3, Problem~3, p.~8]{ErNa88}:
-\begin{quote}
-``It is not known whether an asymptotic basis $A$ of order $h>2$ for which
-$f(n)\ge c\log n$ for some constant $c$ sufficiently large must necessarily
-contain a minimal asymptotic basis of order $h$.''
-\end{quote}
-Here $f(n)$ is the maximum number of pairwise disjoint representations
-\cite[p.~1]{ErNa88}, and the text continues with the ``old problem'' whether
+$f_2=r_2$, as distinct pairs with equal sums are disjoint. For $h>2$, Erd\H{o}s and Nathanson
+\cite[\S3, Problem~3, p.~8]{ErNa88} asked whether $f(n)\ge c\log n$ for
+all large $n$, with $c$ sufficiently large, forces an asymptotic basis of
+order $h$ to contain a minimal one of that order.
+We read $f(n)$ as the maximum number of pairwise disjoint representations,
+as in the abstract of \cite[p.~1]{ErNa88}. The text continues with the ``old problem'' whether
 $\lim f(n)=\infty$ suffices, ``open even in the case $h=2$''. The total-count
 question for $h\ge3$ was restated as open in \cite[p.~93]{ErNa87},
 \cite[pp.~409--410]{Na89b}, \cite[p.~198]{Na90}, \cite[\S4]{ErNaTe95} and
@@ -160,19 +158,17 @@ set-system theorem behind \cite[Thm.~4]{ErNa88} is best possible up to a
 constant factor; the bound behind \cite{Na90} was conjectured in \cite{Na88}
 and proved in \cite{Ji88}.
 
-Turturean \cite{Tu26} answered \#870 as posted, with the total count of sums
-of at most $k$ terms, negatively for every $k\ge3$ (June 2026, with a Lean~4
-formalization). For a given constant the set constructed there is $E=\{Mb:b\in B\}\cup F$ with
-$M\ge2$ and $F$ finite \cite[Props.~3.2 and~4.1]{Tu26}. If $M\nmid n$, every
-representation of $n$ in $E$ meets $F$, so $f_k(E,n)\le\abs F$. A Lean proof
-for $k=3$, merged into the open-math-agents repository on 9 December 2026
-\cite{OMA26}, has a lemma \code{crit} giving an unbounded sequence of
-integers, each with a term common to all its representations; there
-$f_3\le1$. So neither set satisfies the hypothesis of \cite[Problem~3]{ErNa88},
-which \cite{EPai} lists as unanswered and the formal statement \cite{FC} of
-\#870 separates from the total count. To our knowledge (literature and
-archives searched to 15 December 2026), this is the first resolution of
-\cite[\S3, Problem~3]{ErNa88} for $h\ge3$.
+Turturean \cite{Tu26} answered the total-count question \#870 negatively for
+every $h\ge3$. His set $E=\{Mb:b\in B\}\cup F$ has $M\ge2$ and $F$ finite
+\cite[Props.~3.2 and~4.1]{Tu26}. If $M\nmid n$, every representation meets
+$F$, so $f_h(E,n)\le\abs F$. The order-three proof in \cite{OMA26} likewise
+has $f_3\le1$ infinitely often by its lemma \code{crit}.
+Koch \cite[Thm.~1]{Ko26} obtained at least $n^\gamma$ representations by
+$h$ distinct elements for all large $n$, for any fixed
+$0<\gamma<1/(h-1)$, with $\liminf_{n\to\infty} f_h(A,n)$ equal to any
+prescribed positive integer. These examples distinguish the two counts
+discussed in \cite{EPai,FC}. Theorem~\ref{thm:main} makes the disjoint
+count itself grow faster than $\log n$.
 
 \section{Forcing a sum inside intervals}\label{sec:boxes}
 
@@ -583,35 +579,31 @@ Lemma~\ref{lem:stage} and completes the construction. \hfill$\square$
 
 \section{Formal verification}\label{sec:lean}
 
-Theorem~\ref{thm:main} is formalized in Lean~4 \cite{dMU21} with Mathlib
-\cite{Mat20}, versions 4.24.0. The repository \cite{Ve26} holds the sources,
-logs and checksums, and \code{bash lean/verify.sh} reruns the checks. The file
-\code{lean/AllChecks.lean} (6,199 lines, importing only Mathlib) contains all
-35 modules and compiles with warnings treated as errors; its 97
-\code{\#print axioms} reports list only \code{propext}, \code{Classical.choice}
-and \code{Quot.sound}. All 1,285 project declarations were also replayed by
-the kernel, with the 18,471 constants they use, from an empty environment.
-The main statements are \code{StatementAudit.disjoint\_counterexample}
-((i), and (ii) for subbases of $A$, in library definitions only), \code{SourceCheck.no\_threshold}
-(Problem~3 with its nondecreasing $h$-tuples),
-\code{DisjointBasis.Strict.quantitative} and \code{every\_rule} ((i) and (ii)
-for every rule $\Rule$), \code{OrderCheck.true\_order} ((iii)) and
-\code{StrictReview.ent95\_strict}. The witness \code{Strict.member} is
-computed by a search through finite stage data in a fixed order; the formal
-proof shows that suitable data exist, but we do not claim that this witness
-equals the set given by the lexicographic choices of Section~\ref{sec:stage}.
-The script \code{scripts/check\_intervals.py} rechecks the tables of
-Sections~\ref{sec:construction}--\ref{sec:exclusion} in exact arithmetic,
-reading this source file.
+The repository \cite{Ve26} includes the Lean~4 \cite{dMU21} and Mathlib
+\cite{Mat20} proof of Theorem~\ref{thm:main} (version 4.24.0), logs and
+checksums. Run \code{bash lean/verify.sh --full} to reproduce the checks.
+The file \code{lean/AllChecks.lean} combines 35 modules. Its 97 axiom
+reports use only \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+The kernel replayed all 1,285 project declarations and their dependency
+closure (18,471 constants) from an empty environment.
 
-\subsection*{AI assistance and provenance disclosure}
-Large language models were used extensively for proof exploration, the Lean~4
-formalization, the literature search and the preparation of this manuscript.
-Theorem~\ref{thm:main} and the answer to Problem~3 as printed are
-verified by the Lean~4.24.0 kernel against the explicit definitions in
-\cite{Ve26}, with no \code{sorry} and only the three standard axioms. How these definitions match the informal conventions of
-\cite{ErNa88} and later formulations, made explicit in Section~1, is a
-mathematical judgment for the reader.
+\begingroup\raggedright\noindent\code{SourceCheck.no\_threshold} treats Problem~3 with nondecreasing $h$-tuples.
+For subbases of $A$, the theorem
+\code{StatementAudit.disjoint\_counterexample} states (i) and (ii) using
+only library definitions.
+\code{DisjointBasis.Strict.quantitative} and \code{every\_rule} give (i)
+and (ii) for arbitrary $\Rule$, and \code{OrderCheck.true\_order} gives (iii).
+The formal witness \code{Strict.member} searches finite stage data in a
+fixed order that may differ from the choices in Section~\ref{sec:stage}.
+The script \code{scripts/check\_intervals.py} checks the printed tables of
+Sections~\ref{sec:construction}--\ref{sec:exclusion} by exact arithmetic.\par\endgroup
+
+\subsection*{AI assistance and verification}
+Large language models developed the arguments, wrote the Lean proofs,
+searched the literature and drafted the text. No human verification is
+reported. Lean checks the formal statements without \code{sorry}.
+Their correspondence to the questions in \cite{ErNa88} is a matter of
+interpretation, discussed in Section~1.
 \endgroup
 
 \begin{thebibliography}{ErNaTe95}
@@ -633,7 +625,7 @@ prover and programming language}}, Automated Deduction -- CADE~28, Lecture
 Notes in Comput. Sci., Springer, 2021, 625--635.
 
 \bibitem[EPai]{EPai}
-erdosproblems.ai, \emph{Problem 870}, wiki page E0870, updated 5 December 2026,
+erdosproblems.ai, \emph{Problem 870}, wiki page E0870, accessed 23 December 2026,
 \url{https://erdosproblems.ai/wiki/problems/additive_bases/E0870}.
 
 \bibitem[Er89]{Er89}
@@ -714,6 +706,11 @@ Beitrag zur Theorie der Minimalbasen}}, J. Reine Angew. Math. \textbf{196}
 X.-D. Jia, \href{https://doi.org/10.1090/S0002-9939-1988-0958037-4}{\emph{Simultaneous
 systems of representatives for finite families of finite sets}}, Proc. Amer.
 Math. Soc. \textbf{104} (1988), 33--36.
+
+\bibitem[Ko26]{Ko26}
+B.~L. Koch, \href{https://doi.org/10.5281/zenodo.24667305}{\emph{Polynomially
+many representations in additive bases without minimal subbases}}, Zenodo,
+version 2.0, 30 November 2026.
 
 \bibitem[La26]{La26}
 D.~Larsen, \emph{Three questions of Erd\H{o}s--Nathanson on asymptotic bases

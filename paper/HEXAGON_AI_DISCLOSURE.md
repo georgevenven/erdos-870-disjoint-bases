@@ -4,6 +4,8 @@
 **Author:** George Vengrovski
 **Companion repository:** `https://github.com/georgevenven/erdos-870-disjoint-bases`
 
+The manuscript is primarily AI-generated. No human verification is reported. OpenAI Codex prepared the 23 December revision and checked the comparison with Koch’s Theorem 1. The Lean files are unchanged.
+
 ## 1. Role of AI systems
 
 Large language models (LLMs) were used extensively throughout this work, including to:
@@ -40,13 +42,13 @@ To avoid ambiguity during review, here is what the Lean kernel checks and what i
 
 1. **Machine-checked (Lean 4.24.0).**
    - Theorem 1 (i)–(iii) with the explicit constant $c_h=(14400(1+k(5+k)))^{-k}$, for one computable set (`DisjointBasis.Strict.quantitative`, `DisjointBasis.Strict.every_rule`, `OrderCheck.true_order`).
-   - The answer to Problem 3 in its printed form, with nondecreasing $h$-tuples (`SourceCheck.no_threshold`).
+   - The answer to Problem 3 under the disjoint-count reading, with nondecreasing $h$-tuples (`SourceCheck.no_threshold`).
    - The version with library definitions only (`StatementAudit.disjoint_counterexample`).
    - Strict bases in the definitions of Erdős–Nathanson–Tetali (1995) (`StrictReview.ent95_strict`, `StrictReview.ent95_ordinary`).
    - The bounded disjoint count of dilations with finite fillers (`SourceCheck.finite_fillers`).
 2. **Paper-level, not formalized in Lean.**
    - The consequences drawn in Section 1 from other papers' theorems and questions: [ErNa87, p. 93], [ErNaTe95, §4 and Thm. 1], [Na90, Thm. 6], [Na89a], [Na89b], [Na23].
-   - The comparison with prior work and the priority statement, which rest on a literature search to 15 December 2026.
+   - The comparison with prior work, including Koch’s construction in the revised manuscript. No priority claim is made.
 3. **Scope.**
    - Lean checks the theorems relative to the formal definitions. How these match the informal conventions of Erdős–Nathanson (1988) and later formulations is a mathematical judgment; Section 1 makes it explicit.
    - The Lean witness `Strict.member` is computed by a search through finite stage data in a fixed order. We do not claim that it equals the set given by the lexicographic choices described in Section 3.
