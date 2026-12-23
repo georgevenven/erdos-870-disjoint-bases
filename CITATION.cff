@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying Hexagon preprint when using this proof."
+title: "Disjoint representations in additive bases without minimal subbases"
+type: software
+authors:
+  - given-names: George
+    family-names: Vengrovski
+    orcid: "https://orcid.org/0009-0006-8890-1269"
+repository-code: "https://github.com/georgevenven/erdos-870-disjoint-bases"
+commit: "7f84e17ca24a1826bd24e2038dd36d930858a3fb"
+preferred-citation:
+  type: unpublished
+  title: "Disjoint representations in additive bases without minimal subbases"
+  authors:
+    - given-names: George
+      family-names: Vengrovski
+      orcid: "https://orcid.org/0009-0006-8890-1269"
+  year: 2026
+  notes: "Hexagon preprint 2612.06338v1"
+  url: "https://hexagonmath.org/abs/2612.06338v1"

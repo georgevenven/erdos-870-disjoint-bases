@@ -1,5 +1,7 @@
 # Paper and verification files
 
+[Hexagon 2612.06338v1](https://hexagonmath.org/abs/2612.06338v1) · [Archival PDF](https://hexagonmath.org/pdf/2612.06338v1) · [TeX archive](https://hexagonmath.org/src/2612.06338v1) · [GitHub revision](https://github.com/georgevenven/erdos-870-disjoint-bases/tree/7f84e17ca24a1826bd24e2038dd36d930858a3fb)
+
 [Disjoint representations in additive bases without minimal subbases](main.pdf) by George Vengrovski. The original version dates from 15 December 2026. The 23 December revision clarifies the interpretation of Problem 3 and cites [Koch’s polynomial total-count construction](https://doi.org/10.5281/zenodo.24667305).
 
 The [source](main.tex) is a self-contained pdfLaTeX file with an inline bibliography of 33 references. Run `bash paper/build.sh` from the repository root to rebuild all six pages. The Lean source, verification logs and arithmetic checks are provided separately in this repository.
@@ -8,7 +10,7 @@ The primary subject is number theory, with a cross-listing in combinatorics. The
 
 ## Lean summary
 
-The repository is https://github.com/georgevenven/erdos-870-disjoint-bases. Run `bash lean/verify.sh` for the standard check, or add `--full` for every check.
+The repository is https://github.com/georgevenven/erdos-870-disjoint-bases. Run `bash lean/verify.sh` for the standard check or add `--full` for the [complete verification](../verification/lean-replay-v1.log).
 
 | Check | Result |
 | --- | --- |

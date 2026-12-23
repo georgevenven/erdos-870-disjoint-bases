@@ -7,7 +7,7 @@
 [![kernel replay: 1,285 declarations](https://img.shields.io/badge/kernel%20replay-1%2C285%20declarations-2e7d32)](verification/kernel-replay.log)
 [![paper: 6 pages](https://img.shields.io/badge/paper-6%20pages-6a1b9a)](paper/main.pdf)
 
-[Read the paper](paper/main.pdf) · [View the Lean statement](lean/Question.lean) · [Download the single-file proof](https://raw.githubusercontent.com/georgevenven/erdos-870-disjoint-bases/main/lean/AllChecks.lean) · [Reproduce the checks](#reproduce)
+[Hexagon 2612.06338v1](https://hexagonmath.org/abs/2612.06338v1) · [PDF](https://hexagonmath.org/pdf/2612.06338v1) · [TeX](paper/main.tex) · [View the Lean statement](lean/Question.lean) · [Download the single-file proof](https://raw.githubusercontent.com/georgevenven/erdos-870-disjoint-bases/main/lean/AllChecks.lean) · [Reproduce the checks](#reproduce)
 
 **Can a basis have many pairwise disjoint representations of every sufficiently large integer yet contain no minimal basis?** Yes, for every order $h\ge3$. For each such $h$ we construct a computable set for which the number of disjoint representations eventually exceeds $c\log n$ for every fixed $c>0$. Every basis of order $h$ it contains survives every finite deletion. The same holds after adding finitely many elements.
 
@@ -125,4 +125,6 @@ Large language models were used extensively for proof exploration, the Lean 4 fo
 
 ## Citation
 
-G. Vengrovski, *Disjoint representations in additive bases without minimal subbases*, 2026. Lean formalization and paper: https://github.com/georgevenven/erdos-870-disjoint-bases
+George Vengrovski, [*Disjoint representations in additive bases without minimal subbases*](https://hexagonmath.org/abs/2612.06338v1), Hexagon preprint 2612.06338v1 (2026).
+
+[Hexagon BibTeX](https://hexagonmath.org/api/bibtex/2612.06338v1) · [Machine-readable citation](CITATION.cff) · [Source revision](https://github.com/georgevenven/erdos-870-disjoint-bases/tree/7f84e17ca24a1826bd24e2038dd36d930858a3fb)

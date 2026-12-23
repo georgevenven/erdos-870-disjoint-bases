@@ -22,7 +22,7 @@ Large language models (LLMs) were used extensively throughout this work, includi
 
 ## 2. Independent machine verification
 
-`bash lean/verify.sh --full` in the companion repository checks every part of Theorem 1 with the Lean 4.24.0 kernel, against the explicit definitions there. `verification/lean-replay.log` is the transcript of that run, made on 15 December 2026 with `--offline` against a local Mathlib build; it passed in 528 s.
+`bash lean/verify.sh --full` in the companion repository checks every part of Theorem 1 with the Lean 4.24.0 kernel, against the explicit definitions there. `verification/lean-replay.log` is the transcript of the original run on 15 December 2026. A [fresh run](../verification/lean-replay-v1.log) on the [source revision for Hexagon v1](https://github.com/georgevenven/erdos-870-disjoint-bases/tree/7f84e17ca24a1826bd24e2038dd36d930858a3fb) passed in 483 s with `--offline` and a local Mathlib build.
 
 - **Toolchain:** Lean 4.24.0 and Mathlib v4.24.0, pinned in `lean/lean-toolchain` and `lean/lake-manifest.json` (revision `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`).
 - **Proof hygiene:** none of the 38 proof files contains `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `opaque`, `extern`, `partial` or metaprogramming commands.
